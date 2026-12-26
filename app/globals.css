@@ -1,0 +1,25 @@
+@import "tailwindcss";
+
+/* Your business colors. Change them here and they change in the whole app. */
+@theme {
+  --color-primary: #1d3557;
+  --color-accent: #e76f51;
+}
+
+:root { color-scheme: light; }
+body { @apply bg-stone-50 text-stone-900 antialiased; }
+
+/* Shared styles. Any class you add on a page wins over them. */
+@layer components {
+  .button { @apply inline-flex items-center justify-center rounded-lg bg-primary px-4 py-2.5 text-base font-medium text-white hover:opacity-90 disabled:opacity-50; }
+  .button-light { @apply inline-flex items-center justify-center rounded-lg border border-stone-300 bg-white px-4 py-2.5 text-base font-medium hover:bg-stone-100; }
+  .field { @apply w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-base focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20; }
+  .label { @apply mb-1 block text-base font-medium text-stone-700; }
+  .card { @apply rounded-xl border border-stone-200 bg-white p-5 shadow-sm; }
+  .error { @apply rounded-lg bg-red-50 p-3 text-base text-red-800; }
+}
+
+/* The three dots that jump while the assistant thinks. */
+@keyframes jump { 0%, 60%, 100% { transform: none; opacity: .4; } 30% { transform: translateY(-4px); opacity: 1; } }
+.dot { @apply inline-block size-2 rounded-full bg-stone-500; animation: jump 1.2s infinite; }
+@media (prefers-reduced-motion: reduce) { .dot { animation: none; } }
